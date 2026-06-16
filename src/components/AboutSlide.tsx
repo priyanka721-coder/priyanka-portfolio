@@ -4,28 +4,10 @@ import { Sparkles, BrainCircuit, Lightbulb, GraduationCap, Compass, Download, Us
 
 interface AboutSlideProps {
   onOpenResume?: () => void;
+  profileImage?: string | null;
 }
 
-export default function AboutSlide({ onOpenResume }: AboutSlideProps) {
-  const [profileImage, setProfileImage] = useState<string | null>(null);
-
-  useEffect(() => {
-    // Sync profile picture with slide 1
-    const savedImg = localStorage.getItem('priyanka_profile_img');
-    if (savedImg) {
-      setProfileImage(savedImg);
-    }
-
-    // Periodically poll for updates if user uploads on slide 1
-    const interval = setInterval(() => {
-      const img = localStorage.getItem('priyanka_profile_img');
-      if (img !== profileImage) {
-        setProfileImage(img);
-      }
-    }, 1500);
-
-    return () => clearInterval(interval);
-  }, [profileImage]);
+export default function AboutSlide({ onOpenResume, profileImage }: AboutSlideProps) {
 
   const pillars = [
     {

@@ -22,7 +22,7 @@
   --glass-hover: rgba(255, 255, 255, 0.08);
 }
 
-:root.light {
+html.light, :root.light, .light {
   --bg-primary: #F8FAFC;
   --bg-card: #FFFFFF;
   --text-primary: #0F172A;
@@ -44,15 +44,15 @@ html, body {
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-/* Base typography overrides */
+/* Base typography overrides (with fallback styling, no aggressive important overrides) */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display) !important;
-  color: var(--text-primary) !important;
+  color: var(--text-primary);
   letter-spacing: -0.02em;
 }
 
-p, .item-desc, .text-sm, .text-base {
-  color: var(--text-secondary) !important;
+p, .item-desc {
+  color: var(--text-secondary);
 }
 
 /* Elegant Cards */

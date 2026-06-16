@@ -35,6 +35,58 @@ export default function App() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [profileImage, setProfileImage] = useState<string | null>(null);
+
+  // Load profile image from API and localStorage fallback
+  useEffect(() => {
+    // Check localStorage first for instant visual display
+    const cached = localStorage.getItem('priyanka_profile_img');
+    if (cached) {
+      setProfileImage(cached);
+    }
+
+    // Fetch from server for truth / cross-device persistence
+    fetch('/api/profile-image')
+      .then(res => {
+        if (!res.ok) throw new Error("HTTP error " + res.status);
+        return res.json();
+      })
+      .then(data => {
+        if (data && data.image) {
+          setProfileImage(data.image);
+          localStorage.setItem('priyanka_profile_img', data.image);
+        }
+      })
+      .catch(err => {
+        console.warn("Server profile image fetch skipped or offline, using cache:", err);
+      });
+  }, []);
+
+  const handleProfileImageUpload = (base64: string) => {
+    setProfileImage(base64);
+    localStorage.setItem('priyanka_profile_img', base64);
+
+    // Upload to node express filesystem persistence
+    fetch('/api/profile-image', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ image: base64 })
+    })
+    .then(res => {
+      if (!res.ok) throw new Error("POST failed (" + res.status + ")");
+      return res.json();
+    })
+    .then(data => {
+      if (data && data.success) {
+        console.log("Profile image saved successfully on the server filesystem.");
+      }
+    })
+    .catch(err => {
+      console.error("Failed to register profile image on back-end filesystem:", err);
+    });
+  };
 
   const slides = [
     { id: "slide-0", label: "Hero", component: HeroSlide, icon: Home },
@@ -91,19 +143,19 @@ export default function App() {
     return () => observer.disconnect();
   }, [isLoading]);
 
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
 
   // Load and apply initial theme preference
   useEffect(() => {
     const savedTheme = localStorage.getItem('uppalapu_priyanka_theme');
-    if (savedTheme === 'dark') {
+    if (savedTheme === 'light') {
+      setTheme('light');
+      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
+    } else {
       setTheme('dark');
       document.documentElement.classList.add('dark');
       document.documentElement.classList.remove('light');
-    } else {
-      setTheme('light');
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
     }
   }, []);
 
@@ -215,7 +267,7 @@ export default function App() {
             </div>
 
             {/* Resume Fast download shortcut button & Switcher in header */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               <button
                 onClick={toggleTheme}
                 className="p-2 rounded-lg border border-[var(--border-color)] hover:border-[var(--color-primary)] glass-effect text-[var(--text-primary)] hover:text-[var(--color-secondary)] transition-all cursor-pointer shadow-sm relative group flex items-center justify-center h-8 w-8"
@@ -315,15 +367,28 @@ export default function App() {
             {slides.map((slide, index) => {
               const SlideComponent = slide.component;
               return (
-                <section
-                  key={slide.id}
-                  id={slide.id}
-                  className="min-h-screen w-full flex-none flex flex-col justify-center items-center relative py-16 px-4 sm:px-6 md:px-12"
-                >
-                  <div className="reveal-content w-full h-full flex flex-col justify-center items-center">
-                    <SlideComponent onScrollToSlide={handleScrollToSlide} onOpenResume={() => setIsResumeModalOpen(true)} />
-                  </div>
-                </section>
+                <React.Fragment key={slide.id}>
+                  <section
+                    id={slide.id}
+                    className="min-h-screen w-full flex-none flex flex-col justify-center items-center relative py-16 px-4 sm:px-6 md:px-12"
+                  >
+                    <div className="reveal-content w-full h-full flex flex-col justify-center items-center">
+                      <SlideComponent 
+                        onScrollToSlide={handleScrollToSlide} 
+                        onOpenResume={() => setIsResumeModalOpen(true)}
+                        profileImage={profileImage}
+                        onImageUpload={handleProfileImageUpload}
+                      />
+                    </div>
+                  </section>
+                  
+                  {/* Subtle Gradient Section Divider */}
+                  {index < slides.length - 1 && (
+                    <div className="w-full h-px flex justify-center items-center px-12 md:px-24">
+                      <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--color-primary)] to-transparent opacity-20 shadow-[0_0_10px_rgba(245,185,66,0.1)]" />
+                    </div>
+                  )}
+                </React.Fragment>
               );
             })}
           </main>
@@ -332,6 +397,7 @@ export default function App() {
             isOpen={isResumeModalOpen}
             onClose={() => setIsResumeModalOpen(false)}
             onDownload={handleDownloadResume}
+            profileImage={profileImage}
           />
         </motion.div>
       )}

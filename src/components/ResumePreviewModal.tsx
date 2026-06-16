@@ -6,9 +6,10 @@ interface ResumePreviewModalProps {
   isOpen: boolean;
   onClose: () => void;
   onDownload: () => void;
+  profileImage?: string | null;
 }
 
-export default function ResumePreviewModal({ isOpen, onClose, onDownload }: ResumePreviewModalProps) {
+export default function ResumePreviewModal({ isOpen, onClose, onDownload, profileImage }: ResumePreviewModalProps) {
   if (!isOpen) return null;
 
   return (
@@ -66,19 +67,35 @@ export default function ResumePreviewModal({ isOpen, onClose, onDownload }: Resu
                 </div>
 
                 {/* Resume Header */}
-                <header className="border-b border-[var(--color-primary)]/50 pb-6 mb-8 relative z-10">
-                  <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-2 uppercase font-display drop-shadow-[0_0_10px_rgba(245,185,66,0.2)]">
-                    Priyanka <span className="text-[var(--color-primary)]">Uppalapu</span>
-                  </h1>
-                  <p className="text-sm md:text-base text-[var(--color-primary)] font-semibold tracking-widest uppercase mb-4 font-mono">
-                    AI Developer • Problem Solver • Innovator
-                  </p>
-                  
-                  <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-gray-300 font-medium">
-                    <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-[var(--color-primary)]" /> Visakhapatnam, AP</span>
-                    <span className="flex items-center gap-1.5"><Mail className="w-4 h-4 text-[var(--color-primary)]" /> uppalapupriyanka721@gmail.com</span>
-                    <span className="flex items-center gap-1.5"><Globe className="w-4 h-4 text-[var(--color-primary)]" /> B.Tech Artificial Intelligence</span>
+                <header className="border-b border-[var(--color-primary)]/50 pb-6 mb-8 relative z-10 flex flex-col md:flex-row justify-between items-start gap-6">
+                  <div className="flex-1">
+                    <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-2 uppercase font-display drop-shadow-[0_0_10px_rgba(245,185,66,0.2)]">
+                      Priyanka <span className="text-[var(--color-primary)]">Uppalapu</span>
+                    </h1>
+                    <p className="text-sm md:text-base text-[var(--color-primary)] font-semibold tracking-widest uppercase mb-4 font-mono">
+                      AI Developer • Problem Solver • Innovator
+                    </p>
+                    
+                    <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-gray-300 font-medium">
+                      <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-[var(--color-primary)]" /> Visakhapatnam, AP</span>
+                      <span className="flex items-center gap-1.5"><Mail className="w-4 h-4 text-[var(--color-primary)]" /> uppalapupriyanka721@gmail.com</span>
+                      <span className="flex items-center gap-1.5"><Globe className="w-4 h-4 text-[var(--color-primary)]" /> B.Tech Artificial Intelligence</span>
+                    </div>
                   </div>
+                  
+                  {/* Photo in Resume */}
+                  {profileImage && (
+                    <div className="flex-shrink-0">
+                      <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-lg border-2 border-[var(--color-primary)] overflow-hidden shadow-[0_0_20px_rgba(245,185,66,0.15)] glass-effect">
+                        <img 
+                          src={profileImage} 
+                          alt="Resume Profile" 
+                          className="w-full h-full object-cover"
+                          referrerPolicy="no-referrer"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </header>
 
                 {/* Professional Summary */}

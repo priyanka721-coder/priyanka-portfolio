@@ -5,9 +5,11 @@ import { Github, Linkedin, Mail, ArrowDown, FileDown, Rocket, Send, Upload, User
 interface HeroSlideProps {
   onScrollToSlide: (index: number) => void;
   onOpenResume: () => void;
+  profileImage?: string | null;
+  onImageUpload?: (base64: string) => void;
 }
 
-export default function HeroSlide({ onScrollToSlide, onOpenResume }: HeroSlideProps) {
+export default function HeroSlide({ onScrollToSlide, onOpenResume, profileImage, onImageUpload }: HeroSlideProps) {
   const roles = [
     "Artificial Intelligence Student",
     "Frontend Developer",
@@ -18,26 +20,22 @@ export default function HeroSlide({ onScrollToSlide, onOpenResume }: HeroSlidePr
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [profileImage, setProfileImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  // Load profile image from localStorage if it exists
-  useEffect(() => {
-    const savedImg = localStorage.getItem('priyanka_profile_img');
-    if (savedImg) {
-      setProfileImage(savedImg);
-    }
-  }, []);
 
   // Handle profile image upload
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      if (file.size > 8 * 1024 * 1024) {
+        alert("Image should not exceed 8MB.");
+        return;
+      }
       const reader = new FileReader();
       reader.onloadend = () => {
         const base64 = reader.result as string;
-        setProfileImage(base64);
-        localStorage.setItem('priyanka_profile_img', base64);
+        if (onImageUpload) {
+          onImageUpload(base64);
+        }
       };
       reader.readAsDataURL(file);
     }
