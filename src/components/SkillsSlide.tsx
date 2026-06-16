@@ -16,7 +16,6 @@ export default function SkillsSlide() {
     { name: 'Python', level: 88, category: 'programming', icon: '🐍', desc: 'Primary core script language for AI models', details: "Structuring modular object-oriented backends, processing large tensors using NumPy and Pandas, and compiling algorithms for automated execution." },
 
     // Web Technologies
-    { name: 'CSS3 & Tailwind', level: 90, category: 'web', icon: '🎨', desc: 'High-end responsive design with custom style parameters', details: "Crafting modern layouts using Flexbox and Grid, optimizing fluid typography, using custom design theme systems, and animating interfaces smoothly." },
     { name: 'JavaScript', level: 85, category: 'web', icon: '🪟', desc: 'ES6 logic structures, state managers & event loops', details: "Developing reactive UI logic, handling asynchronous API promises, using functional array states, and integrating interactive mouse/gesture events." }
   ];
 

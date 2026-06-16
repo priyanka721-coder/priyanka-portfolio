@@ -234,7 +234,7 @@ export default function ResumePreviewModal({ isOpen, onClose, onDownload, profil
                           Environmental awareness platform. Built an interactive Carbon Footprint Estimator, automated recycling drop-off search widgets, and dynamic SVG dashboard tracking parameters.
                         </p>
                       </div>
-                      <span className="block text-[10px] font-mono text-[var(--color-primary)]">Stack: HTML5 • CSS3 • JS • LocalStorage • SVG Vector Stats</span>
+                      <span className="block text-[10px] font-mono text-[var(--color-primary)]">Stack: HTML5 • JS • LocalStorage • SVG Vector Stats</span>
                     </div>
 
                     {/* AI Language Translator */}
@@ -247,7 +247,7 @@ export default function ResumePreviewModal({ isOpen, onClose, onDownload, profil
                           Multi-language translation system leveraging standard speech input APIs, text-to-speech rendering, and instantaneous cross-dictionary cache tables for offline efficiency.
                         </p>
                       </div>
-                      <span className="block text-[10px] font-mono text-[var(--color-primary)]">Stack: HTML5 • CSS3 • ES6+ JS • browser Speech Recognition API</span>
+                      <span className="block text-[10px] font-mono text-[var(--color-primary)]">Stack: HTML5 • ES6+ JS • browser Speech Recognition API</span>
                     </div>
 
                     {/* IoT Parking System */}
@@ -376,7 +376,7 @@ export default function ResumePreviewModal({ isOpen, onClose, onDownload, profil
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs font-mono text-gray-300">
                     <div className="bg-[#0A0A0A] p-3 rounded border border-white/5">
                       <span className="text-white font-bold block text-[10px] uppercase text-[var(--color-primary)] mb-1">Languages</span>
-                      Python, Java, Javascript (ES6+), HTML5, CSS3, SQL code queries
+                      Python, Java, Javascript (ES6+), HTML5, SQL code queries
                     </div>
                     <div className="bg-[#0A0A0A] p-3 rounded border border-white/5">
                       <span className="text-white font-bold block text-[10px] uppercase text-[var(--color-primary)] mb-1">Libraries</span>
