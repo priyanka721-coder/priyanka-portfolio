@@ -35,58 +35,7 @@ export default function App() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-  const [profileImage, setProfileImage] = useState<string | null>(null);
-
-  // Load profile image from API and localStorage fallback
-  useEffect(() => {
-    // Check localStorage first for instant visual display
-    const cached = localStorage.getItem('priyanka_profile_img');
-    if (cached) {
-      setProfileImage(cached);
-    }
-
-    // Fetch from server for truth / cross-device persistence
-    fetch('/api/profile-image')
-      .then(res => {
-        if (!res.ok) throw new Error("HTTP error " + res.status);
-        return res.json();
-      })
-      .then(data => {
-        if (data && data.image) {
-          setProfileImage(data.image);
-          localStorage.setItem('priyanka_profile_img', data.image);
-        }
-      })
-      .catch(err => {
-        console.warn("Server profile image fetch skipped or offline, using cache:", err);
-      });
-  }, []);
-
-  const handleProfileImageUpload = (base64: string) => {
-    setProfileImage(base64);
-    localStorage.setItem('priyanka_profile_img', base64);
-
-    // Upload to node express filesystem persistence
-    fetch('/api/profile-image', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ image: base64 })
-    })
-    .then(res => {
-      if (!res.ok) throw new Error("POST failed (" + res.status + ")");
-      return res.json();
-    })
-    .then(data => {
-      if (data && data.success) {
-        console.log("Profile image saved successfully on the server filesystem.");
-      }
-    })
-    .catch(err => {
-      console.error("Failed to register profile image on back-end filesystem:", err);
-    });
-  };
+  const [profileImage] = useState<string>("https://files.catbox.moe/d6k8xz.png");
 
   const slides = [
     { id: "slide-0", label: "Hero", component: HeroSlide, icon: Home },
@@ -252,7 +201,17 @@ export default function App() {
           {/* TOP FIXED CONTROLS - Progress indicator & Navigation */}
           <header className="fixed top-0 inset-x-0 h-16 z-50 glass-effect px-6 md:px-12 flex items-center justify-between pointer-events-auto border-b border-[var(--border-color)] shadow-sm">
             {/* Logo area */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
+              {profileImage && (
+                <div className="w-8 h-8 rounded-full border border-[var(--color-primary)]/50 overflow-hidden shadow-[0_0_10px_rgba(245,185,66,0.3)] flex-shrink-0 bg-[var(--glass-bg)] relative z-10">
+                  <img 
+                    src={profileImage} 
+                    alt="Profile" 
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              )}
               <span className="font-display font-black text-lg md:text-xl tracking-widest text-[var(--text-primary)] flex flex-col leading-tight drop-shadow-md">
                 PRIYANKA <span className="text-gradient">UPPALAPU</span>
               </span>
@@ -377,7 +336,6 @@ export default function App() {
                         onScrollToSlide={handleScrollToSlide} 
                         onOpenResume={() => setIsResumeModalOpen(true)}
                         profileImage={profileImage}
-                        onImageUpload={handleProfileImageUpload}
                       />
                     </div>
                   </section>

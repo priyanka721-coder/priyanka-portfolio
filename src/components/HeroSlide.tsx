@@ -1,15 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { Github, Linkedin, Mail, ArrowDown, FileDown, Rocket, Send, Upload, User } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowDown, FileDown, Rocket, Send, User } from 'lucide-react';
 
 interface HeroSlideProps {
   onScrollToSlide: (index: number) => void;
   onOpenResume: () => void;
   profileImage?: string | null;
-  onImageUpload?: (base64: string) => void;
 }
 
-export default function HeroSlide({ onScrollToSlide, onOpenResume, profileImage, onImageUpload }: HeroSlideProps) {
+export default function HeroSlide({ onScrollToSlide, onOpenResume, profileImage }: HeroSlideProps) {
   const roles = [
     "Artificial Intelligence Student",
     "Frontend Developer",
@@ -20,30 +19,6 @@ export default function HeroSlide({ onScrollToSlide, onOpenResume, profileImage,
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  // Handle profile image upload
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 8 * 1024 * 1024) {
-        alert("Image should not exceed 8MB.");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const base64 = reader.result as string;
-        if (onImageUpload) {
-          onImageUpload(base64);
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const triggerFileInput = () => {
-    fileInputRef.current?.click();
-  };
 
   useEffect(() => {
     let typingTimer: NodeJS.Timeout;
@@ -108,9 +83,21 @@ export default function HeroSlide({ onScrollToSlide, onOpenResume, profileImage,
               transition={{ type: "spring", stiffness: 60, delay: 0.1 }}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-[var(--text-primary)]"
             >
+              Hi, I'm <br className="sm:hidden" />
               UPPALAPU PRIYANKA
             </motion.h1>
           </div>
+
+          {/* Availability Badge */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 }}
+            className="flex items-center gap-2 px-3 py-1 rounded-md bg-green-500/10 border border-green-500/20 text-green-500 text-[10px] font-bold uppercase tracking-wider"
+          >
+            <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+            Open to Internships & Full-time Positions
+          </motion.div>
 
           {/* Typewriter role status node */}
           <motion.div
@@ -229,52 +216,12 @@ export default function HeroSlide({ onScrollToSlide, onOpenResume, profileImage,
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center p-6 text-center text-[var(--color-secondary)] space-y-4">
-                  {/* Decorative AI & portraits outline vector */}
-                  <div className="relative flex items-center justify-center">
-                    <div className="w-20 h-20 rounded-full bg-[var(--color-primary)]/10 border border-[var(--border-color)] flex items-center justify-center">
-                      <User className="w-10 h-10 text-[var(--color-secondary)] animate-pulse" />
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="font-display font-bold text-xs text-[var(--text-primary)]">UPLOAD PHOTO</h4>
-                    <p className="text-[10px] text-[var(--color-secondary)] max-w-[180px] mt-1">
-                      Click below to personalize with your own profile photograph.
-                    </p>
-                  </div>
+                  <User className="w-10 h-10 text-[var(--color-secondary)] animate-pulse" />
                 </div>
               )}
-
-              {/* Hover upload button overlay */}
-              <div className="absolute inset-0 bg-[var(--color-primary)]/70 opacity-0 group-hover/frame:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 cursor-pointer z-20" onClick={triggerFileInput}>
-                <Upload className="w-6 h-6 text-[var(--text-secondary)]" />
-                <span className="text-[10px] font-mono font-bold text-[var(--text-primary)] uppercase tracking-wider">
-                  {profileImage ? "Update Photograph" : "Upload Photograph"}
-                </span>
-              </div>
             </div>
 
-            {/* Hidden Input field */}
-            <input 
-              type="file" 
-              ref={fileInputRef} 
-              onChange={handleImageUpload} 
-              accept="image/*" 
-              className="hidden" 
-            />
 
-            {/* Sub-label under portrait frame with engineering status */}
-            <div className="pt-4 pb-1 text-center font-mono z-10 relative">
-              <div className="text-[9px] uppercase tracking-[0.2em] text-[var(--color-secondary)]">
-                PROFILE PHOTO
-              </div>
-              <button 
-                type="button"
-                onClick={triggerFileInput} 
-                className="text-[10px] text-[var(--text-primary)] hover:text-[var(--color-secondary)] transition-colors mt-1 underline font-sans font-medium"
-              >
-                Upload Headshot
-              </button>
-            </div>
           </div>
         </motion.div>
       </div>

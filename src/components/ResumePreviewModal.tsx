@@ -72,8 +72,12 @@ export default function ResumePreviewModal({ isOpen, onClose, onDownload, profil
                     <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-2 uppercase font-display drop-shadow-[0_0_10px_rgba(245,185,66,0.2)]">
                       Priyanka <span className="text-[var(--color-primary)]">Uppalapu</span>
                     </h1>
-                    <p className="text-sm md:text-base text-[var(--color-primary)] font-semibold tracking-widest uppercase mb-4 font-mono">
+                    <p className="text-sm md:text-base text-[var(--color-primary)] font-semibold tracking-widest uppercase mb-1 font-mono">
                       AI Developer • Problem Solver • Innovator
+                    </p>
+                    <p className="text-[10px] font-bold text-green-500/90 uppercase tracking-widest mb-4 font-mono flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                      Open to Internships & Full-time Positions
                     </p>
                     
                     <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-gray-300 font-medium">
